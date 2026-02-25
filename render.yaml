@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: business-suite
+    runtime: node
+    plan: free  # Change to 'standard' for paid plan
+    buildCommand: npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+    autoDeploy: true
+    healthCheckPath: /
+    
+databases:
+  - name: business-suite-postgres
+    plan: free  # Change to 'standard' for paid plan
+    # Store connection string as DATABASE_URL in environment
